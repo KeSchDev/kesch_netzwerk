@@ -1,0 +1,21 @@
+name: kesch_netzwerk
+description: Gegenseitige Empfehlungen zwischen den KeSch-Apps – Feed laden, Werbeplätze anzeigen, Ausspielungen und Klicks zählen.
+version: 0.1.0
+publish_to: none
+repository: https://github.com/KeSchDev/kesch_netzwerk
+
+environment:
+  sdk: ^3.5.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  shared_preferences: ^2.3.0
+  url_launcher: ^6.3.0
+  cached_network_image: ^3.4.0
+  visibility_detector: ^0.4.0+2
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
