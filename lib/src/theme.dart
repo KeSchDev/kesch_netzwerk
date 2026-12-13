@@ -32,6 +32,21 @@ class KeschTheme {
   final double radius;
   final bool schatten;
 
+  /// Absender-Streifen oben auf der Karte („LostPlace.Club · Eigenwerbung“).
+  /// Ohne Angabe: [primaer] / [aufPrimaer].
+  final Color? streifenFlaeche;
+  final Color? streifenText;
+
+  /// Logo der App im Absender-Streifen, passend zu [streifenText] gefärbt.
+  final Widget? absenderLogo;
+
+  /// Einmaliger Lichtstreifen über dem Motiv, wenn die Karte zum ersten Mal
+  /// eine Sekunde sichtbar war. Aus, wenn das System Animationen abschaltet.
+  final bool glanz;
+
+  Color get streifenFlaecheWert => streifenFlaeche ?? primaer;
+  Color get streifenTextWert => streifenText ?? aufPrimaer;
+
   const KeschTheme({
     required this.flaeche,
     required this.text,
@@ -48,6 +63,10 @@ class KeschTheme {
     required this.chip,
     this.radius = 16,
     this.schatten = true,
+    this.streifenFlaeche,
+    this.streifenText,
+    this.absenderLogo,
+    this.glanz = true,
   });
 
   /// Ableitung aus dem Material-Theme, wenn die App nichts mitgibt.

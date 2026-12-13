@@ -41,12 +41,16 @@ class KeschKnopf extends StatelessWidget {
   final VoidCallback onTap;
   final bool kompakt;
 
+  /// Symbol vor dem Text (nur bei Knöpfen mit fester Breite verwenden).
+  final IconData? icon;
+
   const KeschKnopf({
     super.key,
     required this.text,
     required this.theme,
     required this.onTap,
     this.kompakt = false,
+    this.icon,
   });
 
   @override
@@ -61,13 +65,29 @@ class KeschKnopf extends StatelessWidget {
           padding: kompakt
               ? const EdgeInsets.symmetric(horizontal: 14, vertical: 8)
               : const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          child: Text(
-            text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: theme.knopf.copyWith(color: theme.aufPrimaer),
-          ),
+          child: icon == null
+              ? Text(
+                  text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: theme.knopf.copyWith(color: theme.aufPrimaer),
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, size: 18, color: theme.aufPrimaer),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        text,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.knopf.copyWith(color: theme.aufPrimaer),
+                      ),
+                    ),
+                  ],
+                ),
         ),
       ),
     );

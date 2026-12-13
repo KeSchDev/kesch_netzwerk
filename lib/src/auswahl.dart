@@ -45,6 +45,9 @@ class KeschAuswahl {
 
   /// Schon als Ausspielung gezählt (höchstens einmal je Bildschirmaufruf).
   bool gezaehlt = false;
+
+  /// Lichtstreifen schon gezeigt (einmal je Auswahl).
+  bool glanzGezeigt = false;
 }
 
 /// Ein Eintrag der Liste „Mehr Apps“: eine App, optional mit Kampagne.

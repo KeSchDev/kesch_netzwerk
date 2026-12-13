@@ -11,7 +11,7 @@ dependencies:
   kesch_netzwerk:
     git:
       url: https://github.com/KeSchDev/kesch_netzwerk.git
-      ref: v0.1.0
+      ref: v0.2.0
 ```
 
 Für die Entwicklung `pubspec_overrides.yaml` neben die `pubspec.yaml` der App legen (und in `.gitignore` eintragen):
@@ -34,6 +34,7 @@ KeschNetzwerk.starten(
   stufe: () => KeschStufe.standard,       // standard | basic | premium
   stufeGeaendert: meinListenable,         // feuert bei Premium-Kauf, Moduswechsel …
   theme: KeschThemes(hell: …, dunkel: …), // aus AppColors / AppTextStyles
+  absender: 'LostPlace.Club',             // steht im Streifen über der Karte
   onIntern: (context, aktion) async { … }, // Ziel „intern“, z. B. 'premium'
   appVersion: '2.4.0',
 );

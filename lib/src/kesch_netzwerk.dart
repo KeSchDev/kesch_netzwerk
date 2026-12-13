@@ -43,6 +43,7 @@ class KeschNetzwerk extends ChangeNotifier with WidgetsBindingObserver {
   Listenable? _stufeGeaendert;
   KeschInternAktion? _onIntern;
   KeschThemes? _themes;
+  String? _absender;
   bool _testModus = false;
 
   static KeschStufe _standardStufe() => KeschStufe.standard;
@@ -75,6 +76,9 @@ class KeschNetzwerk extends ChangeNotifier with WidgetsBindingObserver {
 
   bool get testModus => _testModus;
 
+  /// Name, der im Absender-Streifen steht, z. B. `LostPlace.Club`.
+  String? get absender => _absender;
+
   KeschStufe get stufe => _stufe();
 
   /// Aussehen passend zu hell/dunkel des aktuellen Themes.
@@ -97,6 +101,8 @@ class KeschNetzwerk extends ChangeNotifier with WidgetsBindingObserver {
   /// [app]: Schlüssel aus dem Admin (`lostplace`, `spielplatzradar`, …).
   /// [stufe]: liefert die aktuelle Stufe des Nutzers (Standard, Basic,
   /// Premium); [stufeGeaendert] feuert, wenn sie sich ändern kann.
+  /// [absender]: Name der App im Streifen über der Karte, damit klar ist,
+  /// dass die Empfehlung von der App kommt (nicht von einem Werbenetz).
   /// [testModus] (Standard: Debug-Build): Häufigkeitsgrenzen aus, Ereignisse
   /// werden nur in die Konsole geschrieben statt gesendet.
   static Future<void> starten({
@@ -104,6 +110,7 @@ class KeschNetzwerk extends ChangeNotifier with WidgetsBindingObserver {
     KeschStufe Function()? stufe,
     Listenable? stufeGeaendert,
     KeschThemes? theme,
+    String? absender,
     KeschInternAktion? onIntern,
     String? appVersion,
     String basisUrl = standardBasisUrl,
@@ -117,6 +124,7 @@ class KeschNetzwerk extends ChangeNotifier with WidgetsBindingObserver {
     n._appVersion = appVersion;
     n._stufe = stufe ?? _standardStufe;
     n._themes = theme;
+    n._absender = absender;
     n._onIntern = onIntern;
     n._testModus = testModus ?? kDebugMode;
 
