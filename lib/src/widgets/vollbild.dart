@@ -118,7 +118,11 @@ class _VollbildState extends State<_Vollbild> {
                             borderRadius: BorderRadius.circular(theme.radius),
                             child: AspectRatio(
                               aspectRatio: keschVerhaeltnis(a.bildFormat),
-                              child: KeschBildAnzeige(bild: bild, hintergrund: theme.rand),
+                              child: KeschBildAnzeige(
+                                bild: bild,
+                                hintergrund: theme.rand,
+                                animiert: theme.animationen,
+                              ),
                             ),
                           ),
                         ),

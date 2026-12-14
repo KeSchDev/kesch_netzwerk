@@ -16,6 +16,7 @@ import 'sichtbar.dart';
 /// selbst, nicht von Google. Querformat (Format `karte`) steht über die
 /// volle Breite, ein quadratisches Ersatzmotiv links neben dem Text. Ist die
 /// Karte eine Sekunde sichtbar, läuft einmal ein Lichtstreifen über das Motiv.
+/// Hat das Motiv eine Animation, spielt sie über dem Standbild.
 ///
 /// Nimmt keinen Platz ein, wenn gerade nichts zu zeigen ist.
 class KeschKarte extends StatelessWidget {
@@ -156,7 +157,11 @@ class _KarteState extends State<_Karte> {
 
     Widget motiv(KeschBild b) => KeschGlanz(
           aktiv: _glanz,
-          child: KeschBildAnzeige(bild: b, hintergrund: theme.rand),
+          child: KeschBildAnzeige(
+            bild: b,
+            hintergrund: theme.rand,
+            animiert: theme.animationen,
+          ),
         );
 
     return KeschSichtbar(

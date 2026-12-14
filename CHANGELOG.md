@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Animierte Motive: Hat ein Motiv im Feed das Feld `animation` (animiertes WebP aus dem Admin), blendet `KeschBildAnzeige` die Animation über das Standbild, sobald sie geladen ist. Gilt für Karte, Banner und Vollbild.
+- Das Standbild bleibt der Ersatz: bei „Bewegung reduzieren“, bei Ladefehlern und mit `KeschTheme.animationen: false` wird die Animation nicht geladen.
+- Neu: `KeschBild.animation` (`KeschAnimation` mit `url`, `bytes`, `ms`), `KeschTheme.animationen`, `KeschBildAnzeige(animiert: …)`.
+- Feed bleibt Format 1; ältere App-Versionen ignorieren das neue Feld.
+
 ## 0.2.0
 
 - Karte auffälliger: farbiger Absender-Streifen oben (Logo, App-Name, Kennzeichnung), Rand und Schatten in der Streifenfarbe, Knopf über die volle Breite, Name der beworbenen App über dem Titel.

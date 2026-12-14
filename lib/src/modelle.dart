@@ -53,7 +53,33 @@ Color? _farbe(Object? o) {
 
 // ─── Bild (Motiv oder Icon) ───
 
-/// Ein Bild in bis zu drei Auflösungen (@1x/@2x/@3x) plus 16-px-Platzhalter.
+/// Animierte Fassung eines Motivs: ein animiertes WebP in einer Auflösung.
+/// Kommt nur bei Werbe-Motiven vor, für die im Admin eine hochgeladen wurde.
+class KeschAnimation {
+  final String url;
+
+  /// Dateigröße in Bytes (0 = unbekannt).
+  final int bytes;
+
+  /// Dauer eines Durchlaufs in Millisekunden (0 = unbekannt).
+  final int ms;
+
+  const KeschAnimation({required this.url, this.bytes = 0, this.ms = 0});
+
+  static KeschAnimation? ausJson(Object? json) {
+    final m = _map(json);
+    final url = _str(m['url']);
+    if (url == null) return null;
+    return KeschAnimation(
+      url: url,
+      bytes: _int(m['bytes']),
+      ms: _int(m['ms']),
+    );
+  }
+}
+
+/// Ein Bild in bis zu drei Auflösungen (@1x/@2x/@3x) plus 16-px-Platzhalter,
+/// bei Werbe-Motiven optional mit [animation].
 class KeschBild {
   final Map<int, String> urls;
 
@@ -64,11 +90,15 @@ class KeschBild {
   /// Sprache des Motivs; null = gilt für alle Sprachen.
   final String? sprache;
 
+  /// Animierte Fassung; null = nur das Standbild.
+  final KeschAnimation? animation;
+
   KeschBild({
     required this.urls,
     this.platzhalter,
     this.alt,
     this.sprache,
+    this.animation,
   });
 
   static KeschBild? ausJson(Object? json) {
@@ -84,6 +114,7 @@ class KeschBild {
       platzhalter: _str(m['platzhalter']),
       alt: _str(m['alt']),
       sprache: _str(m['sprache']),
+      animation: KeschAnimation.ausJson(m['animation']),
     );
   }
 

@@ -11,7 +11,7 @@ dependencies:
   kesch_netzwerk:
     git:
       url: https://github.com/KeSchDev/kesch_netzwerk.git
-      ref: v0.2.0
+      ref: v0.3.0
 ```
 
 Für die Entwicklung `pubspec_overrides.yaml` neben die `pubspec.yaml` der App legen (und in `.gitignore` eintragen):
@@ -55,6 +55,23 @@ Der Platz-Schlüssel muss im Admin unter der App angelegt sein.
 | `liste` | `Navigator.push(context, MaterialPageRoute(builder: (_) => const KeschMehrAppsSeite()))` |
 
 Ob es „Mehr Apps“ gerade gibt: `KeschNetzwerk.instance.hatEintraege('mehr_apps', sprache)`. Die Abfrage in einen `ListenableBuilder(listenable: KeschNetzwerk.instance, …)` setzen.
+
+## Animierte Motive
+
+Im Admin kann jedes Werbe-Motiv zusätzlich eine Animation bekommen (animiertes WebP, Kampagne → Variante → „Animation hinzufügen“). Im Feed steht sie dann als `animation` neben `1x/2x/3x`:
+
+```json
+{"sprache": null, "1x": "…/m/12/2@1x.webp", "2x": "…", "3x": "…", "platzhalter": "…", "alt": "…",
+ "animation": {"url": "https://netz.kesch.pro/m/12/a3.webp", "bytes": 761296, "ms": 5000}}
+```
+
+Karte, Banner und Vollbild zeigen erst das Standbild und blenden die Animation ein, sobald sie geladen ist. In der App ist dafür nichts zu tun. Es bleibt beim Standbild, wenn
+
+- das Gerät „Bewegung reduzieren“ bzw. „Animationen entfernen“ eingeschaltet hat,
+- die Animation nicht lädt,
+- die App sie abschaltet: `KeschTheme(…, animationen: false)`.
+
+Die Animation ist eine zweite Datei von bis zu 1,5 MB (Grenze im Admin unter Einstellungen). Sie wird wie die Bilder auf dem Gerät zwischengespeichert.
 
 ## Andere KeSch-Apps erkennen und öffnen
 

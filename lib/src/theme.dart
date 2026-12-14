@@ -44,6 +44,11 @@ class KeschTheme {
   /// eine Sekunde sichtbar war. Aus, wenn das System Animationen abschaltet.
   final bool glanz;
 
+  /// Animierte Motive abspielen (animiertes WebP aus dem Admin). Aus = immer
+  /// das Standbild, die Animation wird dann auch nicht geladen. Unabhängig
+  /// davon bleibt es beim Standbild, wenn das System Animationen abschaltet.
+  final bool animationen;
+
   Color get streifenFlaecheWert => streifenFlaeche ?? primaer;
   Color get streifenTextWert => streifenText ?? aufPrimaer;
 
@@ -67,6 +72,7 @@ class KeschTheme {
     this.streifenText,
     this.absenderLogo,
     this.glanz = true,
+    this.animationen = true,
   });
 
   /// Ableitung aus dem Material-Theme, wenn die App nichts mitgibt.

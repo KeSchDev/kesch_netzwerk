@@ -19,16 +19,27 @@ double keschVerhaeltnis(String? format) =>
 
 /// Zeigt ein Motiv in der passenden Auflösung. Bis es geladen ist, steht der
 /// eingebettete Platzhalter da (oder eine ruhige Fläche).
+///
+/// Hat das Motiv eine Animation ([KeschBild.animation], animiertes WebP), wird
+/// sie zusätzlich geladen und über das Standbild geblendet, sobald ihr erstes
+/// Bild da ist. Das Standbild bleibt darunter liegen: Lädt die Animation nicht,
+/// ändert sich nichts. Schaltet das System Animationen ab („Bewegung
+/// reduzieren“) oder ist [animiert] false, bleibt es beim Standbild, und die
+/// Animation wird gar nicht erst geladen.
 class KeschBildAnzeige extends StatelessWidget {
   final KeschBild bild;
   final BoxFit fit;
   final Color hintergrund;
+
+  /// Animation abspielen, wenn das Motiv eine hat.
+  final bool animiert;
 
   const KeschBildAnzeige({
     super.key,
     required this.bild,
     required this.hintergrund,
     this.fit = BoxFit.cover,
+    this.animiert = true,
   });
 
   @override
@@ -46,7 +57,7 @@ class KeschBildAnzeige extends StatelessWidget {
           )
         : ColoredBox(color: hintergrund);
 
-    return Semantics(
+    final standbild = Semantics(
       label: bild.alt,
       image: true,
       child: CachedNetworkImage(
@@ -56,6 +67,39 @@ class KeschBildAnzeige extends StatelessWidget {
         placeholder: (_, __) => ersatz(),
         errorWidget: (_, __, ___) => ersatz(),
       ),
+    );
+
+    final animation = bild.animation;
+    if (animation == null ||
+        !animiert ||
+        MediaQuery.disableAnimationsOf(context)) {
+      return standbild;
+    }
+
+    return Stack(
+      // Das Standbild bestimmt die Größe wie bisher, die Animation füllt sie.
+      fit: StackFit.passthrough,
+      children: [
+        standbild,
+        Positioned.fill(
+          child: ExcludeSemantics(
+            child: Image(
+              image: CachedNetworkImageProvider(animation.url),
+              fit: fit,
+              gaplessPlayback: true,
+              frameBuilder: (context, kind, bildNr, sofortDa) =>
+                  AnimatedOpacity(
+                opacity: bildNr == null ? 0 : 1,
+                duration: sofortDa
+                    ? Duration.zero
+                    : const Duration(milliseconds: 250),
+                child: kind,
+              ),
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

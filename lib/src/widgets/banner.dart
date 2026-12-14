@@ -43,7 +43,11 @@ class KeschBanner extends StatelessWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      KeschBildAnzeige(bild: bild, hintergrund: theme.rand),
+                      KeschBildAnzeige(
+                        bild: bild,
+                        hintergrund: theme.rand,
+                        animiert: theme.animationen,
+                      ),
                       Material(
                         color: Colors.transparent,
                         child: InkWell(onTap: () => netz.klick(context, a)),

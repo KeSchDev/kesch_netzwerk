@@ -17,6 +17,7 @@ export 'src/modelle.dart'
         KeschVariante,
         KeschTexte,
         KeschBild,
+        KeschAnimation,
         KeschZiel;
 export 'src/auswahl.dart' show KeschAuswahl, KeschListenEintrag;
 export 'src/theme.dart' show KeschTheme, KeschThemes;
