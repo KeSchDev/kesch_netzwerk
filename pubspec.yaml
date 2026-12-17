@@ -1,6 +1,6 @@
 name: kesch_netzwerk
 description: Gegenseitige Empfehlungen zwischen den KeSch-Apps – Feed laden, Werbeplätze anzeigen, Ausspielungen und Klicks zählen.
-version: 0.3.0
+version: 0.4.0
 publish_to: none
 repository: https://github.com/KeSchDev/kesch_netzwerk
 

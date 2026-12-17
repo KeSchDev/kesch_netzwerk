@@ -14,6 +14,7 @@ import 'links.dart';
 import 'modelle.dart';
 import 'speicher.dart';
 import 'theme.dart';
+import 'widgets/popup.dart';
 import 'widgets/vollbild.dart';
 import 'zaehler.dart';
 
@@ -364,6 +365,23 @@ class KeschNetzwerk extends ChangeNotifier with WidgetsBindingObserver {
     return true;
   }
 
+  /// Zeigt ein Popup für [platz] (Art `popup` im Admin), wenn eines
+  /// bereitsteht: Karte mittig über der App mit Motiv, Titel, Langtext und
+  /// Knopf. Gibt zurück, ob etwas gezeigt wurde; das `Future` endet, wenn das
+  /// Popup zu ist. Wie das Vollbild nur an natürlichen Übergängen aufrufen
+  /// (z. B. nach dem Speichern, beim Zurückkehren auf die Startseite), nie
+  /// direkt beim App-Start. Häufigkeit und Abstand regelt der Admin am Platz.
+  Future<bool> popupZeigen(BuildContext context, String platz) async {
+    final sprache = Localizations.localeOf(context).languageCode;
+    final a = _auswaehler()?.eine(platz, sprache);
+    if (a == null || !context.mounted) return false;
+    if (a.platz.art != 'popup') {
+      debugPrint('[KeschNetzwerk] popupZeigen: Platz „$platz“ hat im Admin die Art „${a.platz.art}“, nicht „popup“.');
+    }
+    await zeigePopup(context, a);
+    return true;
+  }
+
   // ─── Ereignisse ───
 
   /// Ausspielung zählen (≥ 50 % sichtbar für 1 s, einmal je Auswahl).
@@ -384,7 +402,7 @@ class KeschNetzwerk extends ChangeNotifier with WidgetsBindingObserver {
     _vielleichtSenden();
   }
 
-  /// Leiste oder Vollbild geschlossen. Der Platz bleibt in dieser Sitzung leer.
+  /// Leiste, Vollbild oder Popup geschlossen. Der Platz bleibt in dieser Sitzung leer.
   void schliessen(KeschAuswahl a) {
     _zeile('schliessen', a.platz.schluessel,
         kampagne: a.kampagne.id, variante: a.variante.id, ziel: a.zielApp?.schluessel);

@@ -11,7 +11,7 @@ dependencies:
   kesch_netzwerk:
     git:
       url: https://github.com/KeSchDev/kesch_netzwerk.git
-      ref: v0.3.0
+      ref: v0.4.0
 ```
 
 Für die Entwicklung `pubspec_overrides.yaml` neben die `pubspec.yaml` der App legen (und in `.gitignore` eintragen):
@@ -52,6 +52,7 @@ Der Platz-Schlüssel muss im Admin unter der App angelegt sein.
 | `banner` | `KeschBanner(platz: '…')` |
 | `leiste` | `KeschLeiste(platz: '…', obenSicher: true)` |
 | `vollbild` | `await KeschNetzwerk.instance.vollbildZeigen(context, 'level_ende')`. Nur an natürlichen Übergängen aufrufen, nie beim Start. |
+| `popup` | `await KeschNetzwerk.instance.popupZeigen(context, 'nach_speichern')`. Karte mittig über der App, schließbar per Kreuz, Tippen daneben oder „Zurück“. Wie das Vollbild nur an natürlichen Übergängen aufrufen, nie beim Start. |
 | `liste` | `Navigator.push(context, MaterialPageRoute(builder: (_) => const KeschMehrAppsSeite()))` |
 
 Ob es „Mehr Apps“ gerade gibt: `KeschNetzwerk.instance.hatEintraege('mehr_apps', sprache)`. Die Abfrage in einen `ListenableBuilder(listenable: KeschNetzwerk.instance, …)` setzen.
@@ -65,7 +66,7 @@ Im Admin kann jedes Werbe-Motiv zusätzlich eine Animation bekommen (animiertes 
  "animation": {"url": "https://netz.kesch.pro/m/12/a3.webp", "bytes": 761296, "ms": 5000}}
 ```
 
-Karte, Banner und Vollbild zeigen erst das Standbild und blenden die Animation ein, sobald sie geladen ist. In der App ist dafür nichts zu tun. Es bleibt beim Standbild, wenn
+Karte, Banner, Vollbild und Popup zeigen erst das Standbild und blenden die Animation ein, sobald sie geladen ist. In der App ist dafür nichts zu tun. Es bleibt beim Standbild, wenn
 
 - das Gerät „Bewegung reduzieren“ bzw. „Animationen entfernen“ eingeschaltet hat,
 - die Animation nicht lädt,

@@ -3,7 +3,7 @@
 /// Einstieg: [KeschNetzwerk.starten] einmal in `main()`, danach die
 /// Widgets [KeschKarte], [KeschBanner], [KeschLeiste], [KeschMehrAppsSeite]
 /// an den Werbeplätzen einbauen, Vollbilder über
-/// [KeschNetzwerk.vollbildZeigen].
+/// [KeschNetzwerk.vollbildZeigen] und Popups über [KeschNetzwerk.popupZeigen].
 library;
 
 export 'src/kesch_netzwerk.dart' show KeschNetzwerk, KeschInternAktion;

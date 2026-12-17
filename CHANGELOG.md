@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Neu: Popups. `await KeschNetzwerk.instance.popupZeigen(context, 'platz')` zeigt eine Kampagne als Karte mittig über der App: Absender-Streifen mit Kennzeichnung und Schließen-Kreuz, Motiv (meist Format `quadrat`), Name der beworbenen App, Titel, Langtext (sonst Kurztext), Knopf, Kleingedrucktes und „Nicht mehr zeigen“.
+- Schließen per Kreuz, Tippen daneben oder „Zurück“ zählt als `schliessen`. Der Klick wird erst nach dem Schließen ausgeführt, damit eine geöffnete Seite (Ziel „intern“) über der App liegt.
+- Ausspielung nach 1 s, Häufigkeit und Abstand wie bei allen Plätzen aus dem Admin.
+- Seitenverhältnis für das neue Format `quer` (16:9) eingetragen. Vorher passte es nur über den Rückfallwert.
+- Feed bleibt Format 1.
+
 ## 0.3.0
 
 - Animierte Motive: Hat ein Motiv im Feed das Feld `animation` (animiertes WebP aus dem Admin), blendet `KeschBildAnzeige` die Animation über das Standbild, sobald sie geladen ist. Gilt für Karte, Banner und Vollbild.

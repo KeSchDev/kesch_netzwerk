@@ -158,6 +158,7 @@ class KeschPlatzierung {
   final String schluessel;
 
   /// banner | karte | vollbild | popup | liste | leiste
+  /// (popup: `KeschNetzwerk.popupZeigen`, vollbild: `KeschNetzwerk.vollbildZeigen`)
   final String art;
   final String? format;
   final String? ersatzFormat;

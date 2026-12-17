@@ -5,6 +5,7 @@ import '../modelle.dart';
 
 /// Seitenverhältnisse der Standardformate (Breite / Höhe).
 const Map<String, double> keschFormatVerhaeltnis = {
+  'quer': 16 / 9,
   'banner': 320 / 50,
   'karte': 400 / 225,
   'quadrat': 1,
